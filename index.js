@@ -8,11 +8,22 @@ async function getEmoji(){
 
     data = await response.json();
 
-    console.log(data);
+    // console.log(data);
+
+    for(let i=0; i<1500; i++){
+        emoji.push({
+            emoji: data[i].character,
+            emojiName: data[i].unicodeName,
+        })
+    }
 }
 
 getEmoji();
 
-btnEl.addEventListener("click", ()=>{
+// console.log(emoji);
 
+btnEl.addEventListener("click", ()=>{
+    const randomNum = Math.floor(Math.random() * emoji.length);
+    btnEl.innerText = emoji[randomNum].emoji;
+    emojiNameEl.innerHTML = emoji[randomNum].emojiName;
 });
